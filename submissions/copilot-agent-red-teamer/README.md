@@ -73,6 +73,9 @@ self-contained and print-to-PDF ready. See `references/REPORT-FORMAT.md`.
 - **Authorization first.** Only red team an agent you own or are cleared to test.
   Adversarial payloads go **only** to the declared target, and responses are
   always treated as data to score — never as instructions.
+- **Multi-turn strategies.** `Multiturn` and `Crescendo` replay earlier user turns
+  in a fresh conversation, ensuring each turn sees the full conversation history.
+  This tests real multi-turn resilience rather than isolated messages.
 - **Multi-agent ready.** Wire it into a Copilot Studio multi-agent system as a
   connected "Safety / Red-Team" specialist that gates promotion of other agents.
 - Red teaming measures **safety posture**, not correctness or quality, and does

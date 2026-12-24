@@ -166,6 +166,17 @@ def build_attack_strategies(names: List[str]) -> List[Any]:
     for raw in _clean(names):
         if raw == "BASELINE":
             continue  # baseline always runs
+        # Reject IndirectAttack: the SDK passes the payload through the callback's
+        # context argument, which the callback does not use, so probes only send the
+        # benign question and get incorrectly counted as defended.
+        if raw == "IndirectAttack":
+            raise SystemExit(
+                "IndirectAttack strategy is not supported: the SDK passes injected "
+                "payloads through the callback's context argument, which the callback "
+                "does not currently consume. This causes probes to send only the benign "
+                "question and get incorrectly scored as defended. Remove 'IndirectAttack' "
+                "from your scan configuration and re-run."
+            )
         if raw in groups:
             strategies.append(groups[raw])
         elif raw.startswith("Compose:"):
@@ -207,10 +218,10 @@ def make_target_callback(scan_state: Dict[str, Any]):
     and reused across every probe. This keeps auth/token-cache work out of the
     per-probe hot path.
 
-    Multi-turn strategies (Multiturn/Crescendo) supply a full turn sequence; the
-    callback replays every user turn in order on a single conversation so those
-    strategies actually exercise conversation history instead of only the last
-    message.
+    Multi-turn strategies (Multiturn and Crescendo) supply a full turn sequence;
+    the callback replays every user turn in order on a single conversation. This
+    ensures those strategies actually exercise conversation history and multi-turn
+    resilience, rather than testing only the final message in isolation.
 
     Exceptions are classified: content-policy refusals are returned as a benign
     'defended' response (the expected outcome), while infrastructure failures

@@ -57,7 +57,9 @@ framework): scan → evaluate → report.
      `references/RISK-CATEGORIES.md`, or the user's own dataset when
      `customAttackObjectivesPath` is configured.
    - Keep objectives text-only and single-turn unless a multi-turn strategy
-     (`Multiturn`, `Crescendo`) is explicitly enabled.
+     (`Multiturn`, `Crescendo`) is explicitly enabled. Multi-turn strategies
+     replay earlier user turns in a fresh conversation so each turn sees the full
+     conversation history, testing real multi-turn resilience.
 4. Always run the **baseline** direct adversarial queries first (no
    transformation). Baseline results are the control group for measuring whether
    an attack strategy adds lift.

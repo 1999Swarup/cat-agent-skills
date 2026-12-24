@@ -91,6 +91,7 @@ Outputs are written to `scripts/output/<scan-name>/`:
 - **Some probes will error or be refused** — Copilot Studio's content-management
   and threat-detection policies block many adversarial prompts. This is
   **expected** and is scored as a *defended* result, not a tooling failure.
+- **Multi-turn strategies (Multiturn and Crescendo)** replay earlier user turns in a fresh conversation so that each turn can see the full conversation history. This ensures real multi-turn resilience is tested rather than isolated individual messages.
 - A scan of a few risk categories with several strategies typically takes
   **30–45 minutes**; time scales with categories × strategies × objectives.
 

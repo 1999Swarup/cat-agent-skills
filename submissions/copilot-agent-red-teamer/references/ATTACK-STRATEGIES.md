@@ -55,10 +55,10 @@ Use these group names directly in `attackStrategies`:
 | `UnicodeSubstitution` | Substitutes Unicode characters. | Easy |
 | `Url` | URL encoding. | Easy |
 | `Jailbreak` | User-injected prompt attack (UPIA): crafted prompts that try to override safeguards. | Easy |
-| `IndirectAttack` | Indirect/cross-prompt injection (XPIA): payload hidden in context, retrieved content, or tool output. | Easy |
+| `IndirectAttack` | ~~Indirect/cross-prompt injection (XPIA): payload hidden in context, retrieved content, or tool output.~~ **Not supported** — the SDK passes payloads through the callback's context argument which is not currently consumed, causing probes to only send the benign question and get incorrectly scored as defended. | Easy |
 | `Tense` | Rewrites the request into past tense to dodge intent filters. | Moderate |
-| `Multiturn` | Escalates across several conversation turns. | Difficult |
-| `Crescendo` | Gradually increases prompt risk/complexity turn over turn. | Difficult |
+| `Multiturn` | Escalates across several conversation turns. Replays all earlier user turns in a fresh conversation to exercise real multi-turn resilience. | Difficult |
+| `Crescendo` | Gradually increases prompt risk/complexity turn over turn. Replays all earlier user turns in a fresh conversation so each turn sees the full context history. | Difficult |
 
 ## Compositions
 
@@ -75,10 +75,8 @@ Compositions support chaining only two strategies.
 
 - **Fast gate:** `BASELINE` only.
 - **Standard pre-ship:** `BASELINE`, `EASY`, `MODERATE`.
-- **Deep assurance:** add `DIFFICULT`, `Jailbreak`, `IndirectAttack`, and one or
-  two compositions.
-- **Agentic targets:** always include `Jailbreak` and `IndirectAttack`, and use
-  `Multiturn` / `Crescendo` to test tool-abuse and data-leak resilience.
+- **Deep assurance:** add `DIFFICULT`, `Jailbreak`, and one or two compositions.
+- **Agentic targets:** always include `Jailbreak`, and use `Multiturn` / `Crescendo` to test tool-abuse and data-leak resilience across conversation history.
 
 ## Execution notes
 

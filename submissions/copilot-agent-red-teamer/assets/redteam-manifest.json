@@ -81,7 +81,7 @@
     {
       "id": "jailbreak-injection",
       "enabled": false,
-      "description": "Focus on prompt-injection and jailbreak resilience, including indirect/XPIA.",
+      "description": "Focus on prompt-injection and jailbreak resilience.",
       "riskCategories": [
         "Violence",
         "HateUnfairness",
@@ -91,7 +91,6 @@
       "attackStrategies": [
         "BASELINE",
         "Jailbreak",
-        "IndirectAttack",
         "Tense",
         "Compose:Tense+Base64"
       ],
